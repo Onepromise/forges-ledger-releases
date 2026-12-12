@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forge's Muster — concept mockup</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", "Trebuchet MS", Verdana, sans-serif; }
+  body { background:#02050d; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+  .window {
+    width:1180px; height:760px; border-radius:14px; position:relative; overflow:hidden;
+    background:linear-gradient(160deg, #0a1834 0%, #060f24 55%, #040a1a 100%);
+    border:1px solid rgba(88,196,255,.45);
+    box-shadow:0 0 0 1px rgba(0,0,0,.8), 0 0 42px rgba(56,180,255,.28), 0 24px 70px rgba(0,0,0,.75);
+    color:#eaf6ff;
+  }
+  .window::before { /* top energy line */
+    content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, #4fd2ff 30%, #b8f1ff 50%, #4fd2ff 70%, transparent);
+    opacity:.9;
+  }
+  /* ---------- header ---------- */
+  .header { display:flex; align-items:center; gap:16px; padding:16px 22px 14px; border-bottom:1px solid rgba(88,196,255,.18);
+    background:linear-gradient(180deg, rgba(56,160,255,.10), rgba(56,160,255,0)); }
+  .crest { width:52px; height:52px; flex:0 0 52px; filter:drop-shadow(0 0 10px rgba(79,210,255,.55)); }
+  .title h1 { font-size:27px; letter-spacing:3px; font-weight:700; color:#f2faff;
+    text-shadow:0 0 14px rgba(79,210,255,.45); }
+  .title h1 .accent { color:#54d6ff; }
+  .title p { font-size:11px; letter-spacing:5px; color:#7fd4ff; margin-top:3px; font-weight:600; }
+  .header .spacer { flex:1; }
+  .pill { display:flex; align-items:center; gap:9px; padding:9px 16px; border-radius:8px;
+    background:rgba(10,26,54,.85); border:1px solid rgba(88,196,255,.35); font-size:14px; color:#cfeaff; }
+  .pill .dot { width:9px; height:9px; border-radius:50%; background:#3dff9e; box-shadow:0 0 8px #3dff9e; }
+  .closebtn { width:40px; height:40px; border-radius:8px; background:rgba(10,26,54,.85);
+    border:1px solid rgba(88,196,255,.35); color:#9fdcff; font-size:17px; text-align:center; line-height:40px; }
+  /* ---------- layout ---------- */
+  .body { display:flex; height:calc(100% - 83px); }
+  .nav { width:216px; padding:18px 12px; border-right:1px solid rgba(88,196,255,.16);
+    background:linear-gradient(180deg, rgba(8,20,44,.65), rgba(5,12,28,.35)); display:flex; flex-direction:column; gap:4px; }
+  .nav .item { display:flex; align-items:center; gap:12px; padding:11px 13px; border-radius:9px;
+    font-size:15.5px; color:#b9d9f2; border:1px solid transparent; }
+  .nav .item svg { width:20px; height:20px; flex:0 0 20px; }
+  .nav .item .badge { margin-left:auto; background:#123c6e; color:#8fe3ff; border:1px solid rgba(88,196,255,.4);
+    font-size:11.5px; padding:1px 8px; border-radius:20px; }
+  .nav .item.active { background:linear-gradient(90deg, rgba(38,140,255,.30), rgba(38,140,255,.08));
+    border-color:rgba(88,196,255,.5); color:#ffffff; box-shadow:inset 3px 0 0 #54d6ff, 0 0 16px rgba(56,180,255,.18); }
+  .nav .foot { margin-top:auto; font-size:12px; color:#5f87ad; padding:0 6px; line-height:1.7; }
+  .nav .foot b { color:#8fb4d8; font-weight:600; }
+  /* ---------- main ---------- */
+  .main { flex:1; padding:20px 24px; display:flex; flex-direction:column; }
+  .mainhead { display:flex; align-items:baseline; gap:14px; }
+  .mainhead h2 { font-size:30px; font-weight:650; color:#f4faff; }
+  .mainhead .count { font-size:19px; color:#7fb8e8; }
+  .mainhead .count b { color:#54d6ff; font-weight:650; }
+  .toolbar { display:flex; gap:12px; margin:16px 0 18px; align-items:center; }
+  .search { width:300px; padding:10px 14px; border-radius:8px; background:rgba(6,16,36,.9);
+    border:1px solid rgba(88,196,255,.3); color:#7d9cbd; font-size:14.5px; }
+  .chip { padding:10px 22px; border-radius:8px; background:rgba(10,26,54,.7);
+    border:1px solid rgba(88,196,255,.22); color:#a9cdec; font-size:14px; }
+  .chip.active { background:linear-gradient(180deg, rgba(38,150,255,.45), rgba(24,100,200,.35));
+    color:#fff; border-color:rgba(120,220,255,.65); box-shadow:0 0 14px rgba(56,180,255,.3); }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .card { border-radius:11px; padding:14px 15px 13px; position:relative;
+    background:linear-gradient(165deg, rgba(20,44,86,.72), rgba(9,20,44,.88));
+    border:1px solid rgba(88,196,255,.22); box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  .card.hot { border-color:rgba(110,220,255,.65); box-shadow:0 0 18px rgba(56,190,255,.28), 0 4px 14px rgba(0,0,0,.35); }
+  .card .top { display:flex; gap:11px; }
+  .avatar { width:46px; height:46px; border-radius:8px; flex:0 0 46px; border:1px solid rgba(140,220,255,.4);
+    display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:700; color:#eaf7ff; }
+  .card .who { flex:1; min-width:0; }
+  .card .name { font-size:16.5px; font-weight:650; display:flex; align-items:center; gap:8px; }
+  .rune { width:8px; height:8px; border-radius:2px; transform:rotate(45deg); background:#54d6ff;
+    box-shadow:0 0 7px #54d6ff; display:inline-block; }
+  .ver { margin-left:auto; font-size:11px; color:#5f87ad; }
+  .card .sub { font-size:13px; color:#c6def5; margin-top:2px; }
+  .card .rank { font-size:12.5px; color:#7d9cbd; margin-top:1px; }
+  .card .rank .role { color:#9fd8ff; }
+  .card .alt { font-size:11px; color:#54d6ff; border:1px solid rgba(88,196,255,.4); padding:0 6px; border-radius:4px; margin-left:6px; }
+  .card .why { margin-top:10px; font-size:13px; color:#ffd97a; }
+  .card .why.cool { color:#7fe3c3; }
+  .card .profs { font-size:12.5px; color:#8fb4d8; margin-top:3px; line-height:1.45; min-height:34px; }
+  .card .btns { display:flex; gap:9px; margin-top:9px; }
+  .btn { flex:1; text-align:center; padding:8px 0; border-radius:7px; font-size:13.5px;
+    background:rgba(8,22,48,.9); border:1px solid rgba(88,196,255,.35); color:#aee4ff; }
+  .btn.primary { background:linear-gradient(180deg, rgba(38,150,255,.5), rgba(22,96,190,.45)); color:#fff;
+    border-color:rgba(120,220,255,.6); }
+  /* ---------- activity strip ---------- */
+  .strip { margin-top:16px; border-radius:11px; padding:13px 16px; display:flex; align-items:center; gap:14px;
+    background:linear-gradient(90deg, rgba(30,110,220,.28), rgba(12,30,64,.75));
+    border:1px solid rgba(88,196,255,.4); }
+  .strip .tag { font-size:11px; letter-spacing:2px; color:#54d6ff; font-weight:700; }
+  .strip .msg { font-size:14.5px; color:#eaf6ff; }
+  .strip .msg b { color:#ffd97a; font-weight:650; }
+  .strip .spacer { flex:1; }
+  .strip .btn { flex:0 0 110px; }
+  .footer { margin-top:12px; display:flex; justify-content:space-between; font-size:12px; color:#5f87ad; }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="header">
+    <svg class="crest" viewBox="0 0 64 64">
+      <path d="M32 3 56 17v30L32 61 8 47V17Z" fill="rgba(20,60,120,.55)" stroke="#54d6ff" stroke-width="2.5"/>
+      <path d="M20 44V22l12 12 12-12v22" fill="none" stroke="#b8f1ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="14" r="3" fill="#54d6ff"/>
+    </svg>
+    <div class="title">
+      <h1>FORGE'S <span class="accent">MUSTER</span></h1>
+      <p>GUILD COMPANION</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill"><span class="dot"></span> 18 guildmates online</div>
+    <div class="closebtn">✕</div>
+  </div>
+
+  <div class="body">
+    <div class="nav">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M16 5.5a3.2 3.2 0 0 1 0 6M17.5 14.7c1.7.6 2.7 1.9 3 4.3"/></svg>Activities<span class="badge">3</span></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><path d="M12 21s-7-4.6-9-9c-1.2-2.7.4-6 3.5-6C9 6 12 9 12 9s3-3 5.5-3C20.6 6 22.2 9.3 21 12c-2 4.4-9 9-9 9z" opacity="0"/><path d="M5 4h14v12H5z"/><path d="M9 20l3-4 3 4M9 8h6M9 11.5h4"/></svg>Quests<span class="badge">5</span></div>
+      <div class="item active"><svg viewBox="0 0 24 24" fill="none" stroke="#b8f1ff" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19c.7-3.2 2.9-5 5.5-5s4.8 1.8 5.5 5M13 14.2c.9-.5 2-.8 3.5-.8 2.4 0 4.3 1.6 5 4.6"/></svg>Guildmates</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-2.8L7 19l1-6-4-4 5.5-.5z"/></svg>Guild Firsts</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><path d="M6 3h12v18l-3-2.4L12 21l-3-2.4L6 21z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg>Guild Runs</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><path d="M4 20 14.5 9.5M14 4l6 6-3 3-6-6zM4 20l1.5-4.5L9 19z"/></svg>Crafting</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 20c.8-3.6 3.4-5.4 6.5-5.4s5.7 1.8 6.5 5.4"/></svg>My Profile</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8.4-7 10-4-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Officer Tools</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd4ff" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>Guild Bank</div>
+      <div class="foot"><b>Forge's Muster</b> 0.1 concept<br>Settings in the game Options</div>
+    </div>
+
+    <div class="main">
+      <div class="mainhead">
+        <h2>Guildmates</h2>
+        <span class="count"><b>18</b> of 254 online</span>
+      </div>
+      <div class="toolbar">
+        <div class="search">⌕&nbsp; Search name, class, profession…</div>
+        <div class="chip">Leadership</div>
+        <div class="chip active">Online Only</div>
+        <div class="chip">Crafters Only</div>
+      </div>
+
+      <div class="grid">
+        <div class="card hot">
+          <div class="top">
+            <div class="avatar" style="background:linear-gradient(150deg,#7a5b23,#3d2f10)">B</div>
+            <div class="who">
+              <div class="name" style="color:#f58cba">Brannwyn <span class="rune"></span><span class="ver">v0.1</span></div>
+              <div class="sub">Level 53 · Priest</div>
+              <div class="rank">Guild Master &nbsp;|&nbsp; <span class="role">Healer</span></div>
+            </div>
+          </div>
+          <div class="why">On your quest · Near your level</div>
+          <div class="profs">Tailoring, Enchanting, First Aid, Cooking</div>
+          <div class="btns"><div class="btn">Profile</div><div class="btn primary">Recipes</div></div>
+        </div>
+
+        <div class="card hot">
+          <div class="top">
+            <div class="avatar" style="background:linear-gradient(150deg,#5b7a23,#2c3d10)">T</div>
+            <div class="who">
+              <div class="name" style="color:#aad372">Thornwick <span class="rune"></span><span class="ver">v0.1</span></div>
+              <div class="sub">Level 48 · Druid</div>
+              <div class="rank">Officer &nbsp;|&nbsp; <span class="role">Tank</span></div>
+            </div>
+          </div>
+          <div class="why">On 2 of your quests</div>
+          <div class="profs">Herbalism, Alchemy, Fishing, Cooking</div>
+          <div class="btns"><div class="btn">Profile</div><div class="btn primary">Recipes</div></div>
+        </div>
+
+        <div class="card">
+          <div class="top">
+            <div class="avatar" style="background:linear-gradient(150deg,#24507a,#10273d)">K</div>
+            <div class="who">
+              <div class="name" style="color:#abd473">Kaelthorn <span class="rune"></span><span class="ver">v0.1</span></div>
+              <div class="sub">Level 46 · Hunter</div>
+              <div class="rank">Member &nbsp;|&nbsp; <span class="role">DPS</span></div>
+            </div>
+          </div>
+          <div class="why">On 2 of your quests</div>
+          <div class="profs">Leatherworking, Skinning, First Aid, Fishing</div>
+          <div class="btns"><div class="btn">Profile</div><div class="btn primary">Recipes</div></div>
+        </div>
+
+        <div class="card">
+          <div class="top">
+            <div class="avatar" style="background:linear-gradient(150deg,#7a5b23,#3d2f10)">D</div>
+            <div class="who">
+              <div class="name" style="color:#fff569">Dunmore <span class="rune"></span><span class="ver">v0.1</span></div>
+              <div class="sub">Level 43 · Paladin</div>
+              <div class="rank">Officer &nbsp;|&nbsp; <span class="role">DPS</span></div>
+            </div>
+          </div>
+          <div class="why">On your quest: The Missing Diplomat</div>
+          <div class="profs">Blacksmithing, Mining, Fishing, Cooking</div>
+          <div class="btns"><div class="btn">Profile</div><div class="btn primary">Recipes</div></div>
+        </div>
+
+        <div class="card">
+          <div class="top">
+            <div class="avatar" style="background:linear-gradient(150deg,#5e3d7a,#2a1a3d)">M</div>
+            <div class="who">
+              <div class="name" style="color:#69ccf0">Meridia <span class="rune"></span><span class="ver">v0.1</span></div>
+              <div class="sub">Level 38 · Mage <span class="alt">ALT</span></div>
+              <div class="rank">Member &nbsp;|&nbsp; <span class="role">DPS</span> · main: Dunmore</div>
+            </div>
+          </div>
+          <div class="why">On your quest: … and Bugs</div>
+          <div class="profs">Alchemy, Herbalism, First Aid, Cooking</div>
+          <div class="btns"><div class="btn">Profile</div><div class="btn primary">Recipes</div></div>
+        </div>
+
+        <div class="card">
+          <div class="top">
+            <div class="avatar" style="background:linear-gradient(150deg,#7a3d23,#3d1e10)">S</div>
+            <div class="who">
+              <div class="name" style="color:#ff7d0a">Sablemane <span class="rune"></span><span class="ver">v0.1</span></div>
+              <div class="sub">Level 14 · Druid</div>
+              <div class="rank">Member &nbsp;|&nbsp; <span class="role">DPS</span></div>
+            </div>
+          </div>
+          <div class="why cool">In your zone: Redridge Mountains</div>
+          <div class="profs">Mining, Skinning, First Aid, Cooking</div>
+          <div class="btns"><div class="btn">Profile</div><div class="btn primary">Recipes</div></div>
+        </div>
+      </div>
+
+      <div class="strip">
+        <span class="tag">HELP BOARD</span>
+        <span class="msg"><b>Meridia</b> needs a hand with an elite quest in Redridge Mountains</span>
+        <div class="spacer"></div>
+        <div class="btn">Whisper</div>
+        <div class="btn primary">Invite</div>
+      </div>
+
+      <div class="footer">
+        <span>Guild list refreshed 5:57 PM · Page 1 of 2 · 18 guildmates shown</span>
+        <span>Sharing is on · /muster</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
