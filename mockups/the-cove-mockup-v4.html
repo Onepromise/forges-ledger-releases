@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Cove — concept mockup v4 (themes)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", "Trebuchet MS", Verdana, sans-serif; }
+  body { background:#02050d; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:24px; gap:16px; }
+
+  /* ===== mockup chrome: theme picker (not part of the addon) ===== */
+  .picker { display:flex; gap:10px; align-items:center; }
+  .picker .lbl { color:#5f87ad; font-size:12px; letter-spacing:2px; font-weight:700; margin-right:4px; }
+  .picker button { display:flex; align-items:center; gap:8px; padding:8px 18px; border-radius:20px; cursor:pointer;
+    background:rgba(10,26,54,.85); border:1px solid rgba(88,196,255,.3); color:#cfeaff; font-size:14px; }
+  .picker button.on { border-color:#8fe9ff; color:#fff; box-shadow:0 0 12px rgba(84,214,255,.35); }
+  .picker .sw { width:12px; height:12px; border-radius:50%; }
+
+  /* ===== theme variables ===== */
+  .window {
+    --bg1:#0a1834; --bg2:#060f24; --bg3:#040a1a;
+    --acc:88,196,255; --acc-solid:#54d6ff; --acc-bright:#b8f1ff;
+    --text:#eaf6ff; --soft:#c6def5; --muted:#8fb4d8; --dim:#5f87ad;
+    --panel-hi:rgba(20,44,86,.72); --panel-lo:rgba(9,20,44,.88);
+    --field:rgba(6,16,36,.9); --gold:#ffd97a; --why:#ffd97a; --cool:#7fe3c3;
+    --good:#3dff9e; --btn:#aee4ff; --on-acc:#ffffff;
+    --win-radius:14px; --card-radius:11px;
+  }
+  .window[data-theme="alliance"] {
+    --bg1:#122c66; --bg2:#0a1e4a; --bg3:#06122e;
+    --acc:245,197,66; --acc-solid:#f5c542; --acc-bright:#ffe9a8;
+    --text:#fff8e6; --soft:#f0e6c8; --muted:#a9bde0; --dim:#7d90b8;
+    --panel-hi:rgba(28,60,128,.78); --panel-lo:rgba(10,26,60,.92);
+    --field:rgba(6,16,40,.92); --gold:#ffd970; --why:#ffd970; --cool:#8fe3b0;
+    --btn:#ffe9a8; --on-acc:#2a1c00;
+  }
+  .window[data-theme="horde"] {
+    --bg1:#2b140d; --bg2:#1a0d09; --bg3:#110705;
+    --acc:255,84,60; --acc-solid:#ff5030; --acc-bright:#ffb199;
+    --text:#f7e8dd; --soft:#eecdb8; --muted:#c09a86; --dim:#8a6650;
+    --panel-hi:rgba(70,28,17,.78); --panel-lo:rgba(28,12,8,.94);
+    --field:rgba(18,7,4,.94); --gold:#ffb347; --why:#ffb347; --cool:#ffc46b;
+    --btn:#ffc9b0; --on-acc:#ffffff;
+    --win-radius:8px; --card-radius:6px;
+  }
+  .window[data-theme="pretty"] {
+    --bg1:#fff6fa; --bg2:#fdeef7; --bg3:#f1e8ff;
+    --acc:255,120,180; --acc-solid:#ff6fae; --acc-bright:#ff9ec7;
+    --text:#4a2340; --soft:#6e3a5c; --muted:#9a6b8c; --dim:#bd93ac;
+    --panel-hi:rgba(255,255,255,.88); --panel-lo:rgba(255,240,248,.94);
+    --field:rgba(255,255,255,.92); --gold:#d98a16; --why:#c77400; --cool:#1d9e75;
+    --good:#22b573; --btn:#b03070; --on-acc:#ffffff;
+    --win-radius:20px; --card-radius:15px;
+  }
+
+  /* ===== window ===== */
+  .window {
+    width:1180px; height:760px; border-radius:var(--win-radius); position:relative; overflow:hidden;
+    background:linear-gradient(165deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
+    border:1px solid rgba(var(--acc),.5);
+    box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 0 42px rgba(var(--acc),.30), 0 24px 70px rgba(0,0,0,.7);
+    color:var(--text); display:flex; flex-direction:column;
+  }
+  .window::before { content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--acc-solid) 30%, var(--acc-bright) 50%, var(--acc-solid) 70%, transparent); opacity:.9; }
+  .header { display:flex; align-items:center; gap:14px; padding:13px 20px 11px; }
+  .crest { width:40px; height:40px; flex:0 0 40px; filter:drop-shadow(0 0 8px rgba(var(--acc),.55)); }
+  .title h1 { font-size:21px; letter-spacing:3px; font-weight:700; color:var(--text); text-shadow:0 0 12px rgba(var(--acc),.45); }
+  .title h1 .accent { color:var(--acc-solid); }
+  .header .guild { margin-left:10px; padding-left:16px; border-left:1px solid rgba(var(--acc),.25);
+    font-size:14px; color:var(--muted); line-height:1.35; }
+  .header .guild b { color:var(--text); font-weight:650; }
+  .header .spacer { flex:1; }
+  .pill { display:flex; align-items:center; gap:9px; padding:8px 15px; border-radius:20px;
+    background:var(--field); border:1px solid rgba(var(--acc),.35); font-size:13.5px; color:var(--soft); }
+  .pill .dot { width:9px; height:9px; border-radius:50%; background:var(--good); box-shadow:0 0 8px var(--good); }
+  .closebtn { width:36px; height:36px; border-radius:8px; background:var(--field);
+    border:1px solid rgba(var(--acc),.35); color:var(--btn); font-size:15px; text-align:center; line-height:36px; }
+  .tabs { display:flex; gap:6px; padding:0 20px; border-bottom:1px solid rgba(var(--acc),.22); }
+  .tab { padding:10px 18px 12px; font-size:15px; color:var(--muted); position:relative; }
+  .tab .n { font-size:11px; background:var(--field); color:var(--acc-solid); border:1px solid rgba(var(--acc),.4);
+    padding:0 7px; border-radius:12px; margin-left:6px; vertical-align:2px; }
+  .tab.active { color:var(--text); font-weight:650; }
+  .tab.active::after { content:""; position:absolute; left:10px; right:10px; bottom:-1px; height:3px; border-radius:3px;
+    background:linear-gradient(90deg, var(--acc-solid), var(--acc-bright)); box-shadow:0 0 12px rgba(var(--acc),.8); }
+  .tab.officer { margin-left:auto; color:var(--gold); }
+  .content { flex:1; display:flex; gap:18px; padding:18px 20px 0; min-height:0; }
+  .roster { flex:1.35; display:flex; flex-direction:column; min-width:0; }
+  .rostertools { display:flex; gap:10px; margin-bottom:12px; }
+  .search { flex:1; padding:9px 14px; border-radius:8px; background:var(--field);
+    border:1px solid rgba(var(--acc),.3); color:var(--dim); font-size:14px; }
+  .seg { display:flex; border:1px solid rgba(var(--acc),.3); border-radius:8px; overflow:hidden; }
+  .seg div { padding:9px 16px; font-size:13.5px; color:var(--muted); background:var(--panel-lo); }
+  .seg div.on { background:linear-gradient(180deg, rgba(var(--acc),.5), rgba(var(--acc),.32)); color:var(--on-acc); font-weight:600; }
+  .cols, .row { display:grid; grid-template-columns:14px 1fr 46px 74px 1.05fr 86px; align-items:center; gap:10px; }
+  .cols { padding:0 12px 8px; font-size:11px; letter-spacing:2px; color:var(--dim); font-weight:700; }
+  .row { padding:10px 12px; border-radius:var(--card-radius); margin-bottom:6px; position:relative;
+    background:linear-gradient(90deg, var(--panel-hi), var(--panel-lo)); border:1px solid rgba(var(--acc),.15); }
+  .row.sel { border-color:rgba(var(--acc),.7); box-shadow:0 0 16px rgba(var(--acc),.25); }
+  .spine { width:5px; height:30px; border-radius:3px; }
+  .row .nm { font-size:15.5px; font-weight:650; }
+  .row .nm .alt { font-size:10.5px; color:var(--acc-solid); border:1px solid rgba(var(--acc),.45); padding:0 5px; border-radius:4px; margin-left:7px; vertical-align:2px; }
+  .row .nm .rune { width:7px; height:7px; border-radius:2px; transform:rotate(45deg); background:var(--acc-solid); box-shadow:0 0 6px var(--acc-solid); display:inline-block; margin-left:7px; }
+  .row .lvl { font-size:14px; color:var(--text); text-align:center; background:var(--field);
+    border:1px solid rgba(var(--acc),.25); border-radius:6px; padding:3px 0; }
+  .row .role { font-size:13px; color:var(--acc-bright); }
+  .window[data-theme="pretty"] .row .role { color:#8a4fa3; }
+  .row .zone { font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; }
+  .row .shared { font-size:13px; color:var(--why); text-align:right; }
+  .row .shared.none { color:var(--dim); }
+  .detail { flex:1; border-radius:var(--card-radius); padding:18px; display:flex; flex-direction:column;
+    background:linear-gradient(170deg, var(--panel-hi), var(--panel-lo));
+    border:1px solid rgba(var(--acc),.32); box-shadow:0 6px 20px rgba(0,0,0,.35); }
+  .detail .top { display:flex; gap:14px; }
+  .portrait { width:74px; height:74px; border-radius:var(--card-radius); flex:0 0 74px; border:1px solid rgba(var(--acc),.5);
+    background:linear-gradient(150deg,#8a4d6e,#3d2436); display:flex; align-items:center; justify-content:center;
+    font-size:30px; font-weight:700; color:#ffe9f4; }
+  .detail .who h3 { font-size:22px; font-weight:700; color:#f58cba; }
+  .detail .who .line { font-size:13.5px; color:var(--soft); margin-top:3px; }
+  .detail .who .line span { color:var(--muted); }
+  .chain { display:flex; gap:7px; margin-top:13px; flex-wrap:wrap; }
+  .chain .lbl { font-size:11px; letter-spacing:2px; color:var(--dim); font-weight:700; align-self:center; margin-right:2px; }
+  .chipalt { font-size:12.5px; padding:4px 11px; border-radius:14px; background:var(--field);
+    border:1px solid rgba(var(--acc),.3); color:var(--btn); }
+  .chipalt.main { border-color:rgba(var(--acc),.6); color:var(--gold); }
+  .sect { margin-top:17px; }
+  .sect h4 { font-size:11px; letter-spacing:2.5px; color:var(--acc-solid); font-weight:700; margin-bottom:9px; }
+  .prof { display:grid; grid-template-columns:104px 1fr 44px; align-items:center; gap:10px; margin-bottom:7px; font-size:13.5px; color:var(--soft); }
+  .bar { height:7px; border-radius:4px; background:var(--field); border:1px solid rgba(var(--acc),.2); overflow:hidden; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg, rgba(var(--acc),.75), var(--acc-solid)); box-shadow:0 0 8px rgba(var(--acc),.6); }
+  .prof .val { font-size:12.5px; color:var(--muted); text-align:right; }
+  .quest { display:flex; justify-content:space-between; font-size:13.5px; padding:7px 10px; border-radius:7px;
+    background:var(--field); border:1px solid rgba(var(--acc),.15); margin-bottom:6px; color:var(--text); }
+  .quest span { color:var(--why); font-size:12.5px; }
+  .detail .btns { display:flex; gap:9px; margin-top:auto; }
+  .btn { flex:1; text-align:center; padding:10px 0; border-radius:8px; font-size:14px;
+    background:var(--field); border:1px solid rgba(var(--acc),.35); color:var(--btn); }
+  .btn.primary { background:linear-gradient(180deg, rgba(var(--acc),.55), rgba(var(--acc),.38)); color:var(--on-acc); font-weight:600; border-color:rgba(var(--acc),.65); }
+  .status { display:flex; align-items:center; gap:10px; padding:11px 20px 13px; margin-top:14px;
+    border-top:1px solid rgba(var(--acc),.18); font-size:12.5px; color:var(--dim); }
+  .status .sync { color:var(--cool); }
+  .status .right { margin-left:auto; }
+</style>
+</head>
+<body>
+
+<div class="picker">
+  <span class="lbl">MOCKUP THEMES</span>
+  <button data-set="system" class="on"><span class="sw" style="background:#54d6ff"></span>System</button>
+  <button data-set="alliance"><span class="sw" style="background:#f5c542"></span>Alliance</button>
+  <button data-set="horde"><span class="sw" style="background:#ff5030"></span>Horde</button>
+  <button data-set="pretty"><span class="sw" style="background:#ff8fb8"></span>Pretty</button>
+</div>
+
+<div class="window" id="win" data-theme="system">
+  <div class="header">
+    <svg class="crest" viewBox="0 0 64 64">
+      <path d="M32 3 56 17v30L32 61 8 47V17Z" fill="rgba(127,160,220,.25)" style="stroke:var(--acc-solid)" stroke-width="2.5"/>
+      <path d="M41 10a15 15 0 1 0 7 26A17 17 0 0 1 41 10z" style="fill:var(--acc-solid)" opacity=".9"/>
+      <path d="M13 50q6-5 12 0t12 0 12 0" fill="none" style="stroke:var(--acc-bright)" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div class="title"><h1>THE <span class="accent">COVE</span></h1></div>
+    <div class="guild"><b>Emberfall Accord</b><br>254 members · 18 online</div>
+    <div class="spacer"></div>
+    <div class="pill"><span class="dot"></span> Synced with 14 guildmates</div>
+    <div class="closebtn">✕</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">Guildmates</div>
+    <div class="tab">Activities<span class="n">3</span></div>
+    <div class="tab">Quests<span class="n">5</span></div>
+    <div class="tab">Crafting</div>
+    <div class="tab">Guild Runs</div>
+    <div class="tab">Firsts</div>
+    <div class="tab">Guild Bank</div>
+    <div class="tab officer">Officer Tools</div>
+  </div>
+
+  <div class="content">
+    <div class="roster">
+      <div class="rostertools">
+        <div class="search">⌕&nbsp; Search name, class, profession…</div>
+        <div class="seg"><div class="on">Online</div><div>Everyone</div><div>Crafters</div></div>
+      </div>
+      <div class="cols"><span></span><span>NAME</span><span style="text-align:center">LVL</span><span>ROLE</span><span>ZONE</span><span style="text-align:right">SHARED</span></div>
+
+      <div class="row sel"><div class="spine" style="background:#f58cba"></div>
+        <div class="nm" style="color:#f58cba">Brannwyn<span class="rune"></span></div>
+        <div class="lvl">53</div><div class="role">Healer</div><div class="zone">Stormwind City</div><div class="shared">3 quests</div></div>
+
+      <div class="row"><div class="spine" style="background:#aad372"></div>
+        <div class="nm" style="color:#aad372">Thornwick<span class="rune"></span></div>
+        <div class="lvl">48</div><div class="role">Tank</div><div class="zone">Tanaris</div><div class="shared">2 quests</div></div>
+
+      <div class="row"><div class="spine" style="background:#abd473"></div>
+        <div class="nm" style="color:#abd473">Kaelthorn<span class="rune"></span></div>
+        <div class="lvl">46</div><div class="role">DPS</div><div class="zone">Feralas</div><div class="shared">2 quests</div></div>
+
+      <div class="row"><div class="spine" style="background:#fff569"></div>
+        <div class="nm" style="color:#fff569">Dunmore<span class="rune"></span></div>
+        <div class="lvl">43</div><div class="role">DPS</div><div class="zone">Stranglethorn Vale</div><div class="shared">1 quest</div></div>
+
+      <div class="row"><div class="spine" style="background:#69ccf0"></div>
+        <div class="nm" style="color:#69ccf0">Meridia<span class="alt">ALT</span><span class="rune"></span></div>
+        <div class="lvl">38</div><div class="role">DPS</div><div class="zone">Redridge Mountains</div><div class="shared">1 quest</div></div>
+
+      <div class="row"><div class="spine" style="background:#c79c6e"></div>
+        <div class="nm" style="color:#c79c6e">Ostric<span class="rune"></span></div>
+        <div class="lvl">41</div><div class="role">Tank</div><div class="zone">Dustwallow Marsh</div><div class="shared none">—</div></div>
+
+      <div class="row"><div class="spine" style="background:#fff569"></div>
+        <div class="nm" style="color:#fff569">Pellinore</div>
+        <div class="lvl">36</div><div class="role">DPS</div><div class="zone">Hillsbrad Foothills</div><div class="shared none">no addon</div></div>
+
+      <div class="row"><div class="spine" style="background:#ff7d0a"></div>
+        <div class="nm" style="color:#ff7d0a">Sablemane<span class="rune"></span></div>
+        <div class="lvl">14</div><div class="role">DPS</div><div class="zone">Redridge Mountains</div><div class="shared">in your zone</div></div>
+
+      <div class="row"><div class="spine" style="background:#f58cba"></div>
+        <div class="nm" style="color:#f58cba">Isolde<span class="alt">ALT</span></div>
+        <div class="lvl">29</div><div class="role">Healer</div><div class="zone">Ashenvale</div><div class="shared none">—</div></div>
+    </div>
+
+    <div class="detail">
+      <div class="top">
+        <div class="portrait">B</div>
+        <div class="who">
+          <h3>Brannwyn</h3>
+          <div class="line">Level 53 Priest · <span>Guild Master</span></div>
+          <div class="line">Online now · <span>Stormwind City</span></div>
+          <div class="line">In guild 214 days · <span>last promoted Mar 2</span></div>
+        </div>
+      </div>
+      <div class="chain">
+        <span class="lbl">FAMILY</span>
+        <span class="chipalt main">Brannwyn · main</span>
+        <span class="chipalt">Isolde · 29 Priest</span>
+        <span class="chipalt">Petit · 12 Mage</span>
+      </div>
+      <div class="sect">
+        <h4>PROFESSIONS</h4>
+        <div class="prof"><span>Tailoring</span><div class="bar"><i style="width:89%"></i></div><span class="val">268/300</span></div>
+        <div class="prof"><span>Enchanting</span><div class="bar"><i style="width:80%"></i></div><span class="val">241/300</span></div>
+        <div class="prof"><span>First Aid</span><div class="bar"><i style="width:75%"></i></div><span class="val">225/300</span></div>
+      </div>
+      <div class="sect">
+        <h4>ON YOUR QUESTS</h4>
+        <div class="quest">The Missing Diplomat <span>step 14 of 16</span></div>
+        <div class="quest">… and Bugs <span>6 of 8 legs</span></div>
+        <div class="quest">The Love Potion <span>needs Gordunni Ogremage</span></div>
+      </div>
+      <div class="btns">
+        <div class="btn">Whisper</div>
+        <div class="btn">Invite</div>
+        <div class="btn primary">View Recipes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="sync">● Live sync</span>
+    <span>roster refreshed 5:57 PM · 18 of 254 online · 14 sharing with The Cove</span>
+    <span class="right">The Cove 0.1 concept · /cove</span>
+  </div>
+</div>
+
+<script>
+  var win = document.getElementById('win');
+  document.querySelectorAll('.picker button').forEach(function(b){
+    b.addEventListener('click', function(){
+      win.setAttribute('data-theme', b.getAttribute('data-set'));
+      document.querySelectorAll('.picker button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
